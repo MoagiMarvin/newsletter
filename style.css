@@ -1,0 +1,264 @@
+/* === fonts === */
+@font-face {
+  font-family: 'Roboto';
+  src: url('./assets/fonts/Roboto-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('./assets/fonts/Roboto-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+/* reset*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  background-color: hsl(234, 29%, 20%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/*main card*/
+.card {
+  background-color: white;
+  border-radius: 36px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 40px;
+  max-width: 900px;
+  width: 100%;
+  padding: 24px;
+  padding-left: 60px;
+}
+
+/* illustration */
+.card-image {
+  flex-shrink: 0;
+}
+
+.card-image img {
+  border-radius: 20px;
+  display: block;
+}
+
+.mobile-img {
+  display: none;
+}
+
+/* content side */
+.card-content {
+  flex: 1;
+}
+
+.card-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: hsl(234, 29%, 20%);
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.card-content>p {
+  color: hsl(234, 29%, 20%);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+/*benefits list */
+.benefits-list {
+  list-style: none;
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.benefits-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  color: hsl(234, 29%, 20%);
+  line-height: 1.5;
+}
+
+.benefits-list li img {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* form */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.label-row label {
+  font-size: 12px;
+  font-weight: 700;
+  color: hsl(234, 29%, 20%);
+}
+
+.error-msg {
+  font-size: 12px;
+  font-weight: 700;
+  color: hsl(4, 100%, 67%);
+  display: none;
+}
+
+/* show error when input has the error class */
+.email-input.error {
+  border-color: hsl(4, 100%, 67%);
+  background-color: hsl(4, 100%, 94%);
+  color: hsl(4, 100%, 67%);
+}
+
+.email-input.error+.error-msg {
+  display: block;
+}
+
+.email-input {
+  width: 100%;
+  padding: 16px 24px;
+  border: 1px solid hsl(0, 0%, 58%);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: 'Roboto', sans-serif;
+  color: hsl(234, 29%, 20%);
+  outline: none;
+  cursor: pointer;
+}
+
+.email-input::placeholder {
+  color: hsl(0, 0%, 58%);
+}
+
+.email-input:focus {
+  border-color: hsl(234, 29%, 20%);
+}
+
+/* subscribe button click click bang */
+.btn-subscribe {
+  width: 100%;
+  padding: 18px;
+  background-color: hsl(234, 29%, 20%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Roboto', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-subscribe:hover {
+  background: linear-gradient(135deg, hsl(350, 100%, 66%), hsl(20, 100%, 67%));
+  box-shadow: 0 12px 24px hsla(4, 100%, 67%, 0.4);
+}
+
+/* success card */
+.success-card {
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 500px;
+  padding: 56px;
+  gap: 0;
+  display: none;
+}
+
+.success-card.visible {
+  display: flex;
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 36px;
+}
+
+.success-card h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: hsl(234, 29%, 20%);
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+
+.success-card p {
+  color: hsl(234, 29%, 20%);
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.success-card strong {
+  font-weight: 700;
+}
+
+/* === mobile layout === */
+@media (max-width: 650px) {
+  body {
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  .card {
+    flex-direction: column;
+    border-radius: 0;
+    padding: 0;
+    gap: 0;
+    max-width: 100%;
+  }
+
+  .card-image {
+    width: 100%;
+  }
+
+  .desktop-img {
+    display: none;
+  }
+
+  .mobile-img {
+    display: block;
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .card-content {
+    padding: 32px 24px 40px;
+  }
+
+  .card-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+  }
+
+  .success-card {
+    padding: 36px 24px;
+    min-height: 100vh;
+    justify-content: center;
+    max-width: 100%;
+    border-radius: 0;
+  }
+
+  .success-card h1 {
+    font-size: 2.5rem;
+  }
+}
